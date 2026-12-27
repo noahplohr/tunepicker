@@ -1,382 +1,509 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fiddle Tune Picker</title>
-  <style> 
-    body {
-      font-family: sans-serif;
-      text-align: center;
-      margin: 0;
-      padding: 50px;
-      background: #000;
-      color: #fff;
-      text-shadow: 1px 1px 4px #000;
-      position: relative;
-      min-height: 100vh;
-      overflow: hidden;
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101012"><title>Song Library</title><style>
+:root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#101012;color:#f5f5f7;font-size:16px;--bg:#101012;--panel:#252528;--line:#414145;--accent:#78baff;--blue:#0a64d8;--muted:#bcbcc5}*{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}button:disabled{opacity:.48;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}#app{max-width:560px;margin:auto;min-height:100dvh;display:flex;flex-direction:column;position:relative}header{min-height:58px;display:flex;align-items:center;justify-content:space-between;padding:env(safe-area-inset-top) 22px 0;position:sticky;top:0;background:#101012f5;z-index:2}main{flex:1;padding:4px 20px 32px;min-width:0}h1{font-size:32px;line-height:1.14;letter-spacing:-1px;margin:10px 0 24px;overflow-wrap:anywhere}h2{font-size:20px;margin:24px 0 10px}p{line-height:1.55}.link{background:none;border:0;color:var(--accent);padding:10px 0;min-height:44px}.iconbtn{padding:10px;min-width:44px;min-height:44px}.panel{background:var(--panel);border-radius:14px;overflow:hidden;margin:12px 0 19px}.row{width:100%;display:flex;align-items:center;gap:12px;padding:15px 14px;min-height:59px;background:none;border:0;text-align:left}.row+.row{border-top:1px solid var(--line)}.row:active{background:#38383d}.grow{flex:1;min-width:0;overflow-wrap:anywhere}.muted{font-size:13px;color:var(--muted);line-height:1.5}.blue{color:var(--accent)}.chev{color:#a2a2ac;font-size:23px}.primary{background:var(--blue);color:white;border:0;border-radius:12px;padding:15px;width:100%;font-weight:600;margin:20px 0 8px;min-height:48px}.danger{color:#ffaaa4}.field{width:100%;padding:13px;background:var(--panel);border:1px solid #55555b;border-radius:11px;min-height:46px;outline:none}.field::placeholder{color:#aaaab2}label{display:block;margin:18px 0 8px;font-size:14px;color:#e4e4e8}textarea{min-height:100px;resize:vertical}.segment{display:flex;gap:4px;padding:4px;background:var(--panel);border-radius:12px}.segment button{flex:1;border:0;background:none;padding:12px;border-radius:9px}.segment .on{background:var(--blue);font-weight:600}footer{position:sticky;bottom:0;padding:12px 18px max(14px,env(safe-area-inset-bottom));background:#1c1c1ef5;border-top:1px solid #39393c;display:flex;align-items:center;gap:12px;z-index:3}.plus{width:46px;height:46px;border:0;border-radius:50%;background:var(--blue);font-size:30px;flex-shrink:0}.search{background:#353538;border:0;border-radius:12px;display:flex;align-items:center;gap:10px;padding:13px;flex:1;text-align:left;color:var(--muted)}.menu{position:fixed;bottom:78px;left:max(18px,calc(50% - 262px));width:240px;background:#303034;border:1px solid #555;border-radius:15px;overflow:hidden;z-index:5;box-shadow:0 8px 30px #0008}.overlay{position:fixed;inset:0;background:#0009;z-index:10;display:flex;align-items:center;justify-content:center;padding:20px}.dialog{width:min(100%,300px);max-height:85dvh;overflow:auto;background:#252528;border:1px solid #555;border-radius:21px;padding:16px;box-shadow:0 12px 40px #0008}.between{display:flex;align-items:center;justify-content:space-between;gap:12px}.keygrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}.key{aspect-ratio:1;background:#3a3a3e;border:1px solid #56565d;border-radius:10px;position:relative;font-size:20px;font-weight:600;padding:0}.key small{position:absolute;bottom:4px;left:0;right:0;font-size:10px;font-weight:400;opacity:0;transition:opacity .12s}.key span{display:block;transition:transform .12s}.keygrid.minor small{opacity:1}.keygrid.minor span{transform:translateY(-5px)}.key.on{background:var(--blue);border-color:var(--accent)}.minorbar{width:100%;background:#3a3a3e;border:0;border-radius:10px;padding:10px 12px}.switch{width:44px;height:26px;padding:3px;border-radius:20px;background:#66666c;display:flex}.switch.on{justify-content:flex-end;background:#30a65b}.switch i{width:20px;height:20px;background:#fff;border-radius:50%}.sheet{width:min(100%,560px);height:min(78dvh,650px);background:#202023;border:1px solid #505055;border-radius:24px 24px 0 0;align-self:flex-end;padding:17px 18px max(17px,env(safe-area-inset-bottom));display:flex;flex-direction:column}.overlay.sheetwrap{padding:0}.sheetbody{flex:1;overflow:auto}.check{width:24px;height:24px;border:1.5px solid #999;border-radius:50%;display:grid;place-items:center;flex-shrink:0}.check.on{background:var(--blue);border-color:var(--accent)}.center{text-align:center}.date{font-size:12px;color:var(--muted);text-align:center;margin:16px 0}.info{background:var(--panel);padding:14px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}.trash{border:0;background:none;color:#94949d;display:block;margin:100px auto 10px;padding:14px}.trash svg{width:17px;height:17px}.detail{min-height:calc(100dvh - 38px)}.shuffle{width:78px;height:78px;border:0;border-radius:50%;background:var(--blue);display:grid;place-items:center;margin:24px auto 8px}.shuffle svg{width:34px;height:34px}.reel{height:280px;background:var(--panel);border:1px solid #444;border-radius:18px;position:relative;overflow:hidden;margin:30px 0}.track{position:absolute;top:105px;left:0;right:0}.reelrow{height:70px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:5px 8px;font-weight:600}.focus{position:absolute;top:105px;height:70px;left:8px;right:8px;background:#78baff12;border:1px solid var(--accent);border-radius:10px;pointer-events:none}.fade{position:absolute;inset:0;background:linear-gradient(#252528,transparent 38%,transparent 62%,#252528);pointer-events:none}.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0}.tabs button{white-space:nowrap;padding:10px 14px;background:var(--panel);border:1px solid #555;border-radius:10px}.tabs .on{background:var(--blue)}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grip,.remove,.move{background:none;border:0;color:#bcbcc5;padding:8px;min-width:32px;min-height:40px}.grip{touch-action:none;cursor:grab;font-size:23px}.remove{color:#ffaaa4}.dragging{background:#34465b}.error{color:#ffaaa4;font-size:14px}.empty{padding:30px 15px;text-align:center;color:var(--muted)}.section{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:23px 0 7px}svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}#notice{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);z-index:20;background:#333;padding:12px 18px;border-radius:10px;max-width:90%;box-shadow:0 3px 15px #0007} @media(min-width:650px){body{background:#09090b}#app{min-height:100dvh;background:var(--bg);border-inline:1px solid #303034}}
+
+</style></head><body><div id="app"></div><script>
+'use strict';
+const root=document.querySelector('#app');
+const icons={home:'<path d="m3 10 9-7 9 7v11h-6v-7H9v7H3z"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="m9 3-1 3-3 1-2 4 2 2v4l4 2 3-1 3 1 4-2v-4l2-2-2-4-3-1-1-3z"/>',folder:'<path d="M3 5h7l2 3h9v12H3z"/>',music:'<path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/>',mic:'<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/>',note:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/>',shuffle:'<path d="M3 6h3c5 0 7 12 12 12h3M17 14l4 4-4 4M3 18h3c2 0 3-2 4-4M14 8c1-2 2-2 4-2h3M17 2l4 4-4 4"/>',trash:'<path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7"/>',search:'<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>',keys:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16M6 4v9M12 4v9M18 4v9"/>'};
+const ic=n=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+(icons[n]||icons.music)+'</svg>';
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
+const now=()=>new Date().toISOString(),today=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const date=t=>new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}),stamp=t=>date(t)+' · '+new Date(t).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
+const keys=['A','B♭','B','C','C♯','D','E♭','E','F','F♯','G','A♭'];
+const seed=[['Salt Creek','A','Instrumental'],['Big Sciota','G','Instrumental'],['Whiskey Before Breakfast','D','Instrumental'],['Old Home Place','G','Vocal'],['Red Haired Boy','A','Instrumental'],['Blackberry Blossom','G','Instrumental'],['Angeline the Baker','D','Instrumental'],['Cherokee Shuffle','A','Instrumental'],['Blue Ridge Cabin Home','G','Vocal'],['Nine Pound Hammer','B','Vocal'],['Señor','A minor','Vocal'],['You Don’t Know My Mind','B','Vocal']];
+const initial=()=>({groups:[{id:'g1',name:'Jam tunes'},{id:'g2',name:'Band repertoire'}],songs:seed.map((x,i)=>({id:'s'+i,name:x[0],keys:[x[1]],type:x[2],groups:[i<8?'g1':'g2'],writer:'',body:'',lyrics:'',added:now()})),catalog:[...seed,['Sally Goodin','A','Instrumental'],['Salt River','A','Instrumental'],['Little Cabin Home on the Hill','A','Vocal']].map(x=>({name:x[0],key:x[1],type:x[2]})),notes:[],shows:[],bands:[],venues:[],avg:4});
+const storage='song-library-v1';let db;try{db=JSON.parse(localStorage.getItem(storage))||initial()}catch{db=initial()}
+// One-time starter repertoire import. Keep existing personal records and keys.
+const fiddleCollections = [
+  {
+    "id": "classic-bluegrass-fiddle",
+    "name": "Classic Bluegrass Fiddle Tunes",
+    "tunes": [
+      [
+        "Angeline the Baker",
+        "D"
+      ],
+      [
+        "Arkansas Traveler",
+        "D"
+      ],
+      [
+        "Beaumont Rag",
+        "F"
+      ],
+      [
+        "Big Mon",
+        "A"
+      ],
+      [
+        "Big Sandy River",
+        "A"
+      ],
+      [
+        "Big Sciota",
+        "G"
+      ],
+      [
+        "Bill Cheatham",
+        "A"
+      ],
+      [
+        "Billy in the Lowground",
+        "C"
+      ],
+      [
+        "Black Mountain Rag",
+        "A"
+      ],
+      [
+        "Blackberry Blossom",
+        "G"
+      ],
+      [
+        "Bluegrass Stomp",
+        "D"
+      ],
+      [
+        "Cherokee Shuffle",
+        "A"
+      ],
+      [
+        "Clinch Mountain Backstep",
+        "A minor"
+      ],
+      [
+        "Cumberland Gap",
+        "G"
+      ],
+      [
+        "Devil's Dream",
+        "A"
+      ],
+      [
+        "East Tennessee Blues",
+        "C"
+      ],
+      [
+        "Eighth of January",
+        "D"
+      ],
+      [
+        "Faded Love",
+        "D"
+      ],
+      [
+        "Fire on the Mountain",
+        "A"
+      ],
+      [
+        "Fisher's Hornpipe",
+        "D"
+      ],
+      [
+        "Forked Deer",
+        "D"
+      ],
+      [
+        "Gold Rush",
+        "A"
+      ],
+      [
+        "Gray Eagle",
+        "A"
+      ],
+      [
+        "Jerusalem Ridge",
+        "A minor"
+      ],
+      [
+        "Leather Britches",
+        "G"
+      ],
+      [
+        "Liberty",
+        "D"
+      ],
+      [
+        "Lonesome Fiddle Blues",
+        "D minor"
+      ],
+      [
+        "Mississippi Sawyer",
+        "D"
+      ],
+      [
+        "Old Joe Clark",
+        "A"
+      ],
+      [
+        "Ragtime Annie",
+        "D"
+      ],
+      [
+        "Red Haired Boy",
+        "A"
+      ],
+      [
+        "Sally Goodin",
+        "A"
+      ],
+      [
+        "Salt Creek",
+        "A"
+      ],
+      [
+        "Soldier's Joy",
+        "D"
+      ],
+      [
+        "St. Anne's Reel",
+        "D"
+      ],
+      [
+        "Tennessee Wagoner",
+        "C"
+      ],
+      [
+        "Temperance Reel",
+        "G"
+      ],
+      [
+        "Texas Gales",
+        "C"
+      ],
+      [
+        "Turkey in the Straw",
+        "G"
+      ],
+      [
+        "Whiskey Before Breakfast",
+        "D"
+      ]
+    ]
+  },
+  {
+    "id": "classic-old-time-fiddle",
+    "name": "Classic Old-Time Fiddle Tunes",
+    "tunes": [
+      [
+        "Angeline the Baker",
+        "D"
+      ],
+      [
+        "Arkansas Traveler",
+        "D"
+      ],
+      [
+        "Backstep Cindy",
+        "D"
+      ],
+      [
+        "Big Eyed Rabbit",
+        "A"
+      ],
+      [
+        "Big Sciota",
+        "G"
+      ],
+      [
+        "Boil Them Cabbage Down",
+        "A"
+      ],
+      [
+        "Bonaparte's Retreat",
+        "D"
+      ],
+      [
+        "Brushy Fork of John's Creek",
+        "A"
+      ],
+      [
+        "Campbell's Farewell to Red Gap",
+        "A"
+      ],
+      [
+        "Cherokee Shuffle",
+        "A"
+      ],
+      [
+        "Cluck Old Hen",
+        "A"
+      ],
+      [
+        "Cold Frosty Morning",
+        "A minor"
+      ],
+      [
+        "Coleman's March",
+        "D"
+      ],
+      [
+        "Colored Aristocracy",
+        "G"
+      ],
+      [
+        "Cripple Creek",
+        "A"
+      ],
+      [
+        "Ducks on the Pond",
+        "A minor"
+      ],
+      [
+        "Durang's Hornpipe",
+        "D"
+      ],
+      [
+        "Elzic's Farewell",
+        "A minor"
+      ],
+      [
+        "Fisher's Hornpipe",
+        "D"
+      ],
+      [
+        "Fly Around My Pretty Little Miss",
+        "D"
+      ],
+      [
+        "Forked Deer",
+        "D"
+      ],
+      [
+        "Greasy Coat",
+        "A minor"
+      ],
+      [
+        "June Apple",
+        "A"
+      ],
+      [
+        "Kitchen Girl",
+        "A"
+      ],
+      [
+        "Leather Britches",
+        "G"
+      ],
+      [
+        "Liberty",
+        "D"
+      ],
+      [
+        "Little Liza Jane",
+        "A"
+      ],
+      [
+        "Mississippi Sawyer",
+        "D"
+      ],
+      [
+        "Old Joe Clark",
+        "A"
+      ],
+      [
+        "Old Molly Hare",
+        "D"
+      ],
+      [
+        "Over the Waterfall",
+        "D"
+      ],
+      [
+        "Ragtime Annie",
+        "D"
+      ],
+      [
+        "Sally Ann",
+        "A"
+      ],
+      [
+        "Sally Goodin",
+        "A"
+      ],
+      [
+        "Seneca Square Dance",
+        "G"
+      ],
+      [
+        "Soldier's Joy",
+        "D"
+      ],
+      [
+        "Sugar in the Gourd",
+        "A"
+      ],
+      [
+        "Turkey in the Straw",
+        "G"
+      ],
+      [
+        "West Fork Gals",
+        "D"
+      ],
+      [
+        "Squirrel Hunters",
+        "A"
+      ]
+    ]
+  }
+];
+function importFiddleCollections(data){
+  if(data.fiddleCollectionsImported===1)return;
+  const normalize=name=>String(name).normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,'');
+  for(const collection of fiddleCollections){
+    let folder=data.groups.find(g=>g.id===collection.id || normalize(g.name)===normalize(collection.name));
+    if(!folder){folder={id:collection.id,name:collection.name};data.groups.push(folder)}
+    for(const [name,key] of collection.tunes){
+      let existing=data.songs.find(s=>s.type==='Instrumental' && normalize(s.name)===normalize(name));
+      if(!existing){
+        existing={id:uid(),name,type:'Instrumental',keys:[key],groups:[],writer:'',body:'',lyrics:'',added:now()};
+        data.songs.push(existing);
+      }
+      if(!existing.groups.includes(folder.id))existing.groups.push(folder.id);
+      if(!data.catalog.some(s=>normalize(s.name)===normalize(name)))data.catalog.push({name,key,type:'Instrumental'});
     }
+  }
+  data.fiddleCollectionsImported=1;
+}
+importFiddleCollections(db);
+let page='home',arg='',history=[],menu=false,modal=null,draft=null,nd=null,sd=null,active=0,q='',winner=null,spinPool=[],spinLabel='',spinning=false,spinRun=0,drag=null,noticeTimer;
+const clone=x=>JSON.parse(JSON.stringify(x)),song=id=>db.songs.find(s=>s.id===id),group=id=>db.groups.find(g=>g.id===id),note=id=>db.notes.find(n=>n.id===id),show=id=>db.shows.find(s=>s.id===id);
+const sorted=a=>[...a].sort((a,b)=>a.name.localeCompare(b.name)),list=(p,a)=>sorted(db.songs.filter(s=>p==='group'?s.groups.includes(a):p==='key'?s.keys.includes(a):p==='vocal'?s.type==='Vocal':p==='instrumental'?s.type==='Instrumental':true));
+function persist(){try{localStorage.setItem(storage,JSON.stringify(db))}catch{toast('Local storage unavailable. Changes may not survive reload.')}}
+function toast(t){document.querySelector('#notice')?.remove();const x=document.createElement('div');x.id='notice';x.setAttribute('role','status');x.textContent=t;document.body.append(x);clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>x.remove(),3000)}
+function go(p,a=''){history.push([page,arg]);page=p;arg=a;menu=false;modal=null;q='';render();window.scrollTo(0,0)}
+function exitTo(p,a='',h=[['home','']]){spinRun++;spinning=false;page=p;arg=a;history=h;modal=null;menu=false;q='';render();window.scrollTo(0,0)}
+function back(){let h=history.pop()||['home',''];exitTo(h[0],h[1],history)}
+const btn=(a,t,cls='primary',extra='')=>'<button type="button" class="'+cls+'" data-a="'+a+'" '+extra+'>'+t+'</button>';
+const row=(a,t,sub='',icon='',id='')=>'<button class="row" data-a="'+a+'" data-id="'+e(id)+'">'+(icon?'<span class="blue">'+ic(icon)+'</span>':'')+'<div class="grow">'+e(t)+(sub?'<div class="muted">'+e(sub)+'</div>':'')+'</div><span class="chev" aria-hidden="true">›</span></button>';
+const panel=x=>'<div class="panel">'+x+'</div>',empty=t=>'<div class="empty">'+e(t)+'</div>';
+const field=(label,k,v,placeholder='',type='text')=>'<label for="f-'+k+'">'+label+'</label><input class="field" id="f-'+k+'" data-f="'+k+'" type="'+type+'" value="'+e(v)+'" placeholder="'+e(placeholder)+'">';
+const area=(label,k,v,placeholder='')=>'<label for="f-'+k+'">'+label+'</label><textarea class="field" id="f-'+k+'" data-f="'+k+'" placeholder="'+e(placeholder)+'">'+e(v)+'</textarea>';
+const songRows=a=>a.length?a.map(s=>row('song',s.name,s.keys.join(' / ')+' · '+stamp(s.added),s.type==='Vocal'?'mic':'music',s.id)).join(''):empty('No songs yet.');
+const noteRows=a=>a.length?a.map(n=>row('note',n.title||n.body.slice(0,40),(n.song?song(n.song)?.name||'Song':'General')+' · '+stamp(n.added),'note',n.id)).join(''):empty('No notes yet.');
+const target=()=>Math.floor(Number(sd.duration)/Math.max(1,Number(db.avg)||4))||0,total=s=>s.sets.reduce((n,a)=>n+a.length,0);
+const err=t=>{let x=root.querySelector('.overlay .error')||root.querySelector('main .error');if(x)x.textContent=t;else toast(t)};
+function newSong(){draft={id:null,name:'',type:'',keys:page==='key'?[arg]:[],groups:page==='group'?[arg]:[],writer:'',body:'',lyrics:'',added:null};go('songform')}
+function newShow(){sd={id:null,date:today(),band:'',venue:'',newBand:'',newVenue:'',count:2,duration:45,sets:[[],[]],avg:db.avg};active=0;go('showform')}
+function saveSong(){let s={...draft,name:draft.name.trim(),id:draft.id||uid(),added:draft.added||now(),lyrics:draft.type==='Vocal'?draft.lyrics:''};if(draft.id)db.songs=db.songs.map(x=>x.id===s.id?s:x);else db.songs.push(s);if(!db.catalog.some(x=>x.name.toLowerCase()===s.name.toLowerCase()))db.catalog.push({name:s.name,key:s.keys[0],type:s.type});persist();draft=null;exitTo('song',s.id,[['home',''],['all','']]);return s.id}
+function songForm(){return '<h1>'+(draft.id?'Edit song':'New song')+'</h1><label>Type</label><div class="segment">'+['Vocal','Instrumental'].map(t=>btn('type',t,draft.type===t?'on':'','data-id="'+t+'" aria-pressed="'+(draft.type===t)+'"')).join('')+'</div>'+field('Song name','name',draft.name,'Enter song name')+'<div id="suggestions"></div><label>Key'+(draft.id?'s':'')+'</label>'+btn('keys','<div class="grow">'+e(draft.keys.join(' / ')||'Select key')+'</div><span class="blue">⌄</span>','row field')+field('Written by · Optional','writer',draft.writer,'Songwriter or composer')+area('Notes · Optional','body',draft.body,'Notes about the song…')+(draft.type==='Vocal'?area('Lyrics · Optional','lyrics',draft.lyrics,'Paste lyrics here…'):'')+'<p class="error"></p>'+btn('songcontinue','Continue')+'<div class="date">Date added: '+date(draft.added||now())+'</div>'}
+function noteForm(){return '<h1>'+(nd.id?'Edit note':'New note')+'</h1><p class="muted">'+e(nd.song?song(nd.song)?.name:'General')+'</p>'+field('Title · Optional','title',nd.title,'Note title')+area('Note','body',nd.body,'Start writing…')+'<p class="error"></p>'+btn('savenote','Save note')}
+function dropdown(label,k,arr){let n='new'+label;return '<label for="f-'+k+'">'+label+'</label><select class="field" id="f-'+k+'" data-f="'+k+'"><option value="">Select '+label.toLowerCase()+'</option>'+[...new Set([...arr,...(sd[k]&&sd[k]!=='__new'?[sd[k]]:[])])].map(x=>'<option '+(sd[k]===x?'selected':'')+' value="'+e(x)+'">'+e(x)+'</option>').join('')+'<option value="__new" '+(sd[k]==='__new'?'selected':'')+'>+ New '+label.toLowerCase()+'</option></select>'+(sd[k]==='__new'?field('New '+label.toLowerCase(),n,sd[n],'Enter '+label.toLowerCase()+' name'):'')}
+function showForm(){return '<h1>'+(sd.id?'Edit show':'New setlist')+'</h1>'+field('Show date','date',sd.date,'','date')+dropdown('Band','band',db.bands)+dropdown('Venue','venue',db.venues)+'<div class="two"><div><label>Number of sets</label><select class="field" data-f="count">'+Array.from({length:10},(_,i)=>'<option '+(sd.count===i+1?'selected':'')+'>'+(i+1)+'</option>').join('')+'</select></div><div>'+field('Minutes per set','duration',sd.duration,'','number')+'</div></div>'+panel('<div class="row"><div class="grow"><strong id="estimate" style="font-size:28px">'+target()+'</strong><div class="muted">Suggested songs per set</div></div><span class="muted" id="esttotal">'+target()*sd.count+' songs total</span></div>')+'<p class="error"></p>'+btn('choose','Choose songs')}
+function setRows(s,j){return s.sets[j].length?s.sets[j].map((id,i)=>'<div class="row" data-pos="'+i+'" data-set="'+j+'"><span class="muted">'+(i+1)+'.</span><div class="grow">'+e(song(id)?.name||'Removed song')+'<div class="muted">'+e(song(id)?.keys.join(', ')||'')+'</div></div>'+btn('moveup','↑','move','data-i="'+i+'" data-j="'+j+'" aria-label="Move up" '+(i===0?'disabled':''))+btn('movedown','↓','move','data-i="'+i+'" data-j="'+j+'" aria-label="Move down" '+(i===s.sets[j].length-1?'disabled':''))+btn('removeset','−','remove','data-i="'+i+'" data-j="'+j+'" aria-label="Remove song"')+'<button class="grip" aria-label="Drag to reorder">☰</button></div>').join(''):empty('No songs added.')}
+function pickerRows(){return sorted(db.songs).filter(s=>s.name.toLowerCase().includes(q.toLowerCase())).map(s=>'<button class="row" data-a="addset" data-id="'+s.id+'"><div class="grow">'+e(s.name)+'<div class="muted">'+e(s.keys.join(', '))+(sd.sets.some(a=>a.includes(s.id))?' · Already added':'')+'</div></div><span class="blue" style="font-size:25px">＋</span></button>').join('')||empty('No matching songs.')}
+function saveShow(){let s={...sd,id:sd.id||uid(),sets:sd.sets.map(a=>[...a]),avg:db.avg};db.shows=sd.id?db.shows.map(x=>x.id===s.id?s:x):[...db.shows,s];if(!db.bands.includes(s.band))db.bands.push(s.band);if(!db.venues.includes(s.venue))db.venues.push(s.venue);persist();sd=null;exitTo('show',s.id,[['home',''],['shows','']])}
+function render(){
+let c='',foot=['home','library','keys','group','key','all','vocal','instrumental','notes','shows','search'].includes(page);
+let h=page==='home'?'<span></span>'+btn('settings',ic('settings'),'link iconbtn','aria-label="Settings"'):btn('back','‹ Back','link')+btn('home',ic('home'),'link iconbtn','aria-label="Home"');
+if(page==='home')c='<h1>Song Library</h1>'+panel(row('nav','Library',db.groups.length+' groups','folder','library')+row('nav','Keys','','keys','keys'))+panel(row('nav','Vocal tunes',list('vocal').length+' songs','mic','vocal')+row('nav','Instrumentals',list('instrumental').length+' songs','music','instrumental'))+panel(row('nav','All songs',db.songs.length+' songs','music','all')+row('nav','Notes',db.notes.length+' notes','note','notes')+row('nav','Shows',db.shows.length+' shows','calendar','shows'));
+if(page==='library')c='<h1>Library</h1>'+panel(sorted(db.groups).map(g=>row('group',g.name,list('group',g.id).length+' songs','folder',g.id)).join('')||empty('No groups yet.'))+btn('newgroup','+ New group','link');
+if(page==='keys')c='<h1>Keys</h1><div class="section">Major</div>'+panel(keys.map(k=>row('key',k,list('key',k).length+' songs','keys',k)).join(''))+'<div class="section">Minor</div>'+panel(keys.map(k=>k+' minor').map(k=>row('key',k,list('key',k).length+' songs','keys',k)).join(''));
+if(['group','key','all','vocal','instrumental'].includes(page)){let a=list(page,arg),t=page==='group'?group(arg)?.name:page==='key'?arg:({all:'All songs',vocal:'Vocal tunes',instrumental:'Instrumentals'})[page];c='<h1>'+e(t)+'</h1><div class="muted">'+a.length+' songs</div>'+btn('spin',ic('shuffle'),'shuffle','aria-label="Randomizer" '+(a.length?'':'disabled'))+'<div class="center muted">Randomizer</div>'+(page==='group'?btn('editgroup','Add or remove songs','link'):'')+panel(songRows(a))+(page==='group'?'<div class="detail">'+btn('deletegroup',ic('trash'),'trash','aria-label="Delete group"')+'</div>':'')}
+if(page==='song'){let s=song(arg);if(!s){exitTo('all');return}c='<div class="detail"><h1>'+e(s.name)+'</h1><p class="muted">'+e(s.type)+' · Added '+stamp(s.added)+'</p>'+btn('editsong','Edit song','link')+panel('<div class="row"><div class="grow">Key</div>'+e(s.keys.join(' / '))+'</div><div class="row"><div class="grow">Written by</div>'+e(s.writer||'—')+'</div><div class="row"><div class="grow">Groups</div>'+e(s.groups.map(id=>group(id)?.name).filter(Boolean).join(', ')||'Key groups only')+'</div>')+(s.type==='Vocal'?'<h2>Lyrics</h2><div class="info">'+e(s.lyrics||'No lyrics added')+'</div>':'')+'<h2>Notes about song</h2><div class="info">'+e(s.body||'No notes added')+'</div><h2>Personal notes</h2>'+panel(noteRows(db.notes.filter(n=>n.song===s.id)))+btn('directnote','+ Add note','link')+'<div class="section">Date added</div><div class="info">'+e(stamp(s.added))+'</div></div>'+btn('deletesong',ic('trash'),'trash','aria-label="Delete song"')}
+if(page==='songform')c=songForm();
+if(page==='songgroups')c='<h1>Add to groups</h1><p class="muted">'+e(draft.name)+' is automatically added to '+e(draft.keys.join(', '))+'.</p><div class="section">Additional groups · Optional</div>'+panel(db.groups.map(g=>'<button class="row" data-a="draftgroup" data-id="'+g.id+'"><div class="grow">'+e(g.name)+'</div><span class="check '+(draft.groups.includes(g.id)?'on':'')+'">'+(draft.groups.includes(g.id)?'✓':'')+'</span></button>').join('')||empty('No custom groups.'))+btn('draftnewgroup','+ New group','link')+btn('savesong','Save song')+'<div class="date">Date added: '+date(draft.added||now())+'</div>';
+if(page==='notes')c='<h1>Notes</h1>'+panel(noteRows([...db.notes].reverse()))+btn('newnote','+ New note','link');
+if(page==='notegroup')c='<h1>Select group</h1>'+panel(row('notegeneral','General','Not attached to a song','note')+row('notegroup','All songs','','music','all')+sorted(db.groups).map(g=>row('notegroup',g.name,'','folder',g.id)).join(''));
+if(page==='notesong')c='<h1>Select song</h1>'+panel((arg==='all'?sorted(db.songs):list('group',arg)).map(s=>row('noteselect',s.name,s.keys.join(' / '),'music',s.id)).join('')||empty('No songs in this group.'));
+if(page==='noteform')c=noteForm();
+if(page==='note'){let n=note(arg);if(!n){exitTo('notes');return}c='<div class="detail"><h1>'+e(n.title||'Note')+'</h1><p class="muted">'+e(n.song?song(n.song)?.name:'General')+' · '+stamp(n.added)+'</p>'+btn('editnote','Edit note','link')+'<div class="info">'+e(n.body)+'</div></div>'+btn('deletenote',ic('trash'),'trash','aria-label="Delete note"')}
+if(page==='settings')c='<h1>Settings</h1><div class="section">Setlist preferences</div>'+panel('<div style="padding:16px">'+field('Average song length (minutes)','avg',db.avg,'','number')+'<p class="muted">Include talking, tuning and transitions.</p></div>')+'<h2>Saved bands</h2>'+panel(db.bands.map(x=>'<div class="row"><div class="grow">'+e(x)+'</div>'+btn('removeband','×','link iconbtn','aria-label="Forget band" data-id="'+e(x)+'"')+'</div>').join('')||empty('No saved bands yet.'))+'<h2>Saved venues</h2>'+panel(db.venues.map(x=>'<div class="row"><div class="grow">'+e(x)+'</div>'+btn('removevenue','×','link iconbtn','aria-label="Forget venue" data-id="'+e(x)+'"')+'</div>').join('')||empty('No saved venues yet.'))+btn('home','Done')+'<p class="muted center">Prototype data is stored on this browser only.</p>';
+if(page==='shows'){let a=[...db.shows].sort((a,b)=>a.date.localeCompare(b.date)),sr=s=>row('show',s.venue,s.band+' · '+date(s.date+'T12:00:00'),'calendar',s.id);c='<h1>Shows</h1><h2>Upcoming</h2>'+panel(a.filter(s=>s.date>=today()).map(sr).join('')||empty('No upcoming shows.'))+'<h2>Past shows</h2>'+panel(a.filter(s=>s.date<today()).reverse().map(sr).join('')||empty('No past shows.'))+btn('newshow','+ New setlist')}
+if(page==='showform')c=showForm();
+if(page==='setpick')c='<h1>Choose songs</h1><p class="muted">'+e(sd.band)+' · '+e(sd.venue)+'</p><div class="tabs">'+sd.sets.map((s,i)=>btn('settab','Set '+(i+1)+' · '+s.length,i===active?'on':'','data-i="'+i+'"')).join('')+'</div>'+panel('<div class="row"><div class="grow"><strong style="font-size:25px">'+sd.sets[active].length+' / '+target()+'</strong><div class="muted">Songs · suggested target</div></div><span class="muted">~'+sd.sets[active].length*db.avg+' min</span></div>')+'<h2>Set '+(active+1)+'</h2>'+panel(setRows(sd,active))+btn('saveshow','Save setlist · '+total(sd)+' songs')+'<h2>Add from library</h2><input class="field" id="picksearch" aria-label="Search songs" placeholder="Search songs" value="'+e(q)+'"><div class="panel" id="picklist">'+pickerRows()+'</div>'+btn('saveshow','Save setlist · '+total(sd)+' songs');
+if(page==='show'){let s=show(arg);if(!s){exitTo('shows');return}c='<h1>'+e(s.venue)+'</h1><div>'+e(s.band)+'</div><p class="muted">'+date(s.date+'T12:00:00')+' · '+s.count+' sets · '+total(s)+' songs</p>'+btn('editshow','Edit show details','link')+'<p class="muted">Drag handles to reorder or move between sets. Changes save automatically.</p>'+s.sets.map((a,i)=>'<h2>Set '+(i+1)+'</h2><div class="muted">'+a.length+' songs · ~'+a.length*s.avg+' / '+s.duration+' minutes</div><div class="panel" data-drop="'+i+'">'+setRows(s,i)+'</div>'+btn('more','+ Add songs','link','data-i="'+i+'"')).join('')+btn('deleteshow',ic('trash'),'trash','aria-label="Delete show"')}
+if(page==='random')c='<h1>Randomizer</h1><p class="muted center">'+e(spinLabel)+'</p><div class="reel"><div class="track" id="track"></div><div class="focus"></div><div class="fade"></div></div><div id="result" class="center" aria-live="polite">'+(spinning?'Picking a song…':winner?'<h2>'+e(song(winner)?.name)+'</h2><p class="muted">'+e(song(winner)?.keys.join(' / '))+'</p>':'')+'</div>'+btn('again','↻ Spin again','primary',spinning?'disabled':'')+(winner&&!spinning?btn('winner','View selected song','link'):'');
+if(page==='search')c='<h1>Search</h1><input class="field" id="globalsearch" placeholder="Search library" aria-label="Search library" value="'+e(q)+'"><div id="searchresults">'+searchResults()+'</div>';
+root.innerHTML='<header>'+h+'</header><main>'+c+'</main>'+(foot?'<footer>'+btn('menu',menu?'×':'+','plus','aria-label="Add"')+btn('search',ic('search')+' Search','search')+'</footer>':'')+(menu?'<div class="menu">'+row('newgroup','New group','','folder')+row('newsong','New song','','music')+row('newnote','New note','','note')+row('newshow','New setlist','','calendar')+'</div>':'')+'<div id="modalhost"></div>';
+if(page==='songform')suggest();
+if(page==='setpick')root.querySelector('#picksearch').oninput=x=>{q=x.target.value;root.querySelector('#picklist').innerHTML=pickerRows()};
+if(page==='search')root.querySelector('#globalsearch').oninput=x=>{q=x.target.value;root.querySelector('#searchresults').innerHTML=searchResults()};
+if(page==='random'&&!spinning&&winner)showReel();
+if(modal)drawModal();
+}
+function searchResults(){let v=q.toLowerCase();return '<h2>Songs</h2>'+panel(songRows(sorted(db.songs.filter(s=>[s.name,s.writer,s.body,...s.keys].join(' ').toLowerCase().includes(v)))))+'<h2>Groups</h2>'+panel(sorted(db.groups).filter(g=>g.name.toLowerCase().includes(v)).map(g=>row('group',g.name,'','folder',g.id)).join('')||empty('No matching groups.'))+'<h2>Notes</h2>'+panel(noteRows(db.notes.filter(n=>(n.title+' '+n.body).toLowerCase().includes(v))))}
+function suggest(){let x=root.querySelector('#suggestions');if(!x)return;let v=draft.name.trim().toLowerCase();x.innerHTML=v.length>=2&&!draft.picked?panel(db.catalog.filter(s=>s.name.toLowerCase().includes(v)).slice(0,4).map(s=>row('suggest',s.name,'Suggested key: '+s.key,s.type==='Vocal'?'mic':'music',s.name)).join('')):'';if(x.textContent==='')x.innerHTML=''}
+function checkRows(v){return sorted(db.songs).filter(s=>s.name.toLowerCase().includes(v.toLowerCase())).map(s=>'<button class="row" data-a="checksong" data-id="'+s.id+'"><span class="check '+(modal.ids.includes(s.id)?'on':'')+'">'+(modal.ids.includes(s.id)?'✓':'')+'</span><div class="grow">'+e(s.name)+'<div class="muted">'+e(s.keys.join(' / '))+'</div></div></button>').join('')||empty('No matching songs.')}
+function drawModal(){let x=root.querySelector('#modalhost');if(!modal){x.innerHTML='';return}let m=modal,c='';
+if(m.type==='keys')c='<div class="dialog" role="dialog" aria-modal="true" aria-label="Select key"><div class="between"><strong>Select '+(draft.id?'keys':'key')+'</strong>'+btn('close','×','link iconbtn','aria-label="Cancel"')+'</div><div class="keygrid '+(m.minor?'minor':'')+'">'+keys.map(k=>'<button class="key '+(m.selected.includes(k+(m.minor?' minor':''))?'on':'')+'" data-a="pickkey" data-id="'+k+'" aria-label="'+k+(m.minor?' minor':'')+'"><span>'+k+'</span><small>minor</small></button>').join('')+'</div><button class="minorbar between" data-a="minor" role="switch" aria-checked="'+m.minor+'"><strong>Minor</strong><span class="switch '+(m.minor?'on':'')+'"><i></i></span></button>'+(draft.id?btn('keydone','Done','primary',m.selected.length?'':'disabled'):'')+'</div>';
+if(m.type==='groupname')c='<div class="dialog" role="dialog" aria-label="New group"><div class="between"><strong>New group</strong>'+btn('close','×','link iconbtn')+'</div>'+field('Group name','groupname',m.name||'','Enter group name')+'<p class="error"></p>'+btn('creategroup','Create group')+'</div>';
+if(m.type==='groupcheck')c='<div class="sheet" role="dialog" aria-label="Add songs"><div class="between">'+btn('close','Cancel','link')+'<strong>Add songs</strong>'+btn('groupdone','Done','link')+'</div><p class="muted">'+e(group(m.id)?.name)+' · <span id="checkcount">'+m.ids.length+' selected</span></p><input class="field" id="groupsearch" placeholder="Search all songs" aria-label="Search songs"><div class="between">'+btn('selectall','Select all','link')+btn('clearall','Deselect all','link')+'</div><div class="sheetbody" id="checklist">'+checkRows('')+'</div>'+btn('groupdone','Done')+'</div>';
+if(m.type==='confirm')c='<div class="dialog center" role="alertdialog" aria-label="Are you sure?"><h2 style="margin-top:0">Are you sure?</h2><p class="muted">'+e(m.message)+'</p>'+btn('confirmyes',m.label||'Confirm','primary')+btn('close','Cancel','link')+'</div>';
+x.innerHTML='<div class="overlay '+(m.type==='groupcheck'?'sheetwrap':'')+'">'+c+'</div>';
+if(m.type==='groupcheck')root.querySelector('#groupsearch').oninput=z=>root.querySelector('#checklist').innerHTML=checkRows(z.target.value);
+}
+function refresh(){let y=window.scrollY;render();window.scrollTo(0,y)}
+function confirm(message,fn,label='Confirm'){modal={type:'confirm',message,fn,label};drawModal()}
+function reelRow(id){let s=song(id);return '<div class="reelrow">'+e(s?.name)+'<span class="muted">'+e(s?.keys.join(' / '))+'</span></div>'}
+function showReel(){let t=root.querySelector('#track'),i=spinPool.indexOf(winner),n=spinPool.length;if(!t||!n)return;t.innerHTML=[-2,-1,0,1,2].map(k=>reelRow(spinPool[(i+k+n*2)%n])).join('');t.style.transform='translateY(-140px)'}
+function spin(){if(!spinPool.length||spinning)return;let run=++spinRun;spinning=true;winner=null;render();let id=spinPool[Math.floor(Math.random()*spinPool.length)],a=Array.from({length:32},()=>spinPool[Math.floor(Math.random()*spinPool.length)]);a.push(id,spinPool[0],spinPool.at(-1));let t=root.querySelector('#track');t.innerHTML=a.map(reelRow).join('');let finish=()=>{if(run!==spinRun||page!=='random')return;winner=id;spinning=false;render()};if(t.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)t.animate([{transform:'translateY(0)'},{transform:'translateY(-2240px)'}],{duration:2800,easing:'cubic-bezier(.12,.72,.18,1)',fill:'forwards'}).onfinish=finish;else finish()}
+root.addEventListener('input',ev=>{let x=ev.target,k=x.dataset.f;if(!k)return;if(k==='groupname'){if(modal)modal.name=x.value;return}if(k==='avg'){if(Number(x.value)>=1&&Number.isFinite(Number(x.value))){db.avg=Number(x.value);persist()}return}let obj=page==='songform'?draft:page==='noteform'?nd:page==='showform'?sd:null;if(!obj)return;obj[k]=['count','duration'].includes(k)?Number(x.value):x.value;if(k==='name'){draft.picked=false;suggest()}if(page==='showform'){if(k==='band'||k==='venue'){refresh();return}let t=root.querySelector('#estimate');if(t)t.textContent=target();let u=root.querySelector('#esttotal');if(u)u.textContent=target()*sd.count+' songs total'}});
+function groupName(fromDraft=false){menu=false;modal={type:'groupname',name:'',fromDraft};render();setTimeout(()=>root.querySelector('#f-groupname')?.focus(),0)}
+function openGroupCheck(id){modal={type:'groupcheck',id,ids:list('group',id).map(s=>s.id)};drawModal()}
+function updateCheck(){root.querySelector('#checklist').innerHTML=checkRows(root.querySelector('#groupsearch').value);root.querySelector('#checkcount').textContent=modal.ids.length+' selected'}
+function navAway(a){const leave=()=>a==='home'?exitTo('home','',[]):back();if(page==='songgroups'&&a==='back'){back();return}if(page==='setpick'&&a==='back'){back();return}if(['songform','noteform','showform','setpick','songgroups'].includes(page))confirm('Leave this screen and discard unsaved changes?',leave,'Discard');else leave()}
+root.addEventListener('click',ev=>{let b=ev.target.closest('[data-a]');if(!b){if(ev.target.classList.contains('overlay')){modal=null;drawModal()}return}if(b.disabled)return;let a=b.dataset.a,id=b.dataset.id,i=Number(b.dataset.i),j=Number(b.dataset.j);
+if(modal&&!b.closest('#modalhost'))return;
+switch(a){
+case 'home':case 'back':navAway(a);return;
+case 'nav':go(id);return;
+case 'settings':go('settings');return;
+case 'menu':menu=!menu;render();return;
+case 'search':go('search');root.querySelector('#globalsearch').focus();return;
+case 'group':case 'key':case 'song':case 'note':case 'show':go(a,id);return;
+case 'newsong':newSong();return;
+case 'type':draft.type=id;refresh();return;
+case 'suggest':{let s=db.catalog.find(x=>x.name===id);draft.name=s.name;draft.type=s.type;if(!draft.keys.length)draft.keys=[s.key];draft.picked=true;refresh();return}
+case 'keys':modal={type:'keys',minor:draft.keys[0]?.endsWith(' minor')||false,selected:[...draft.keys]};drawModal();return;
+case 'minor':{modal.minor=!modal.minor;let grid=root.querySelector('.keygrid');grid.classList.toggle('minor',modal.minor);b.querySelector('.switch').classList.toggle('on',modal.minor);b.setAttribute('aria-checked',modal.minor);grid.querySelectorAll('.key').forEach(x=>{let k=x.dataset.id+(modal.minor?' minor':'');x.classList.toggle('on',modal.selected.includes(k));x.setAttribute('aria-label',k)});return}
+case 'pickkey':{let k=id+(modal.minor?' minor':'');if(!draft.id){draft.keys=[k];modal=null;refresh()}else{modal.selected=modal.selected.includes(k)?modal.selected.filter(x=>x!==k):[...modal.selected,k];b.classList.toggle('on',modal.selected.includes(k));root.querySelector('[data-a=keydone]').disabled=!modal.selected.length}return}
+case 'keydone':{let selected=[...modal.selected];if(selected.length>1)confirm('Keep this song in all selected key groups: '+selected.join(', ')+'?',()=>{draft.keys=selected;modal=null;refresh()});else{draft.keys=selected;modal=null;refresh()}return}
+case 'songcontinue':if(!draft.name.trim()||!draft.type||!draft.keys.length){err('Enter a song name, type and key.');return}go('songgroups');return;
+case 'draftgroup':draft.groups=draft.groups.includes(id)?draft.groups.filter(x=>x!==id):[...draft.groups,id];refresh();return;
+case 'savesong':saveSong();return;
+case 'editsong':draft=clone(song(arg));draft.picked=true;go('songform');return;
+case 'newgroup':groupName();return;
+case 'draftnewgroup':groupName(true);return;
+case 'creategroup':{let name=(modal.name||'').trim(),from=modal.fromDraft;if(!name||name.toLowerCase()==='general'||db.groups.some(g=>g.name.toLowerCase()===name.toLowerCase())){err('Enter a unique group name.');return}let g={id:uid(),name};db.groups.push(g);persist();if(from){draft.groups.push(g.id);saveSong()}exitTo('group',g.id,[['home',''],['library','']]);openGroupCheck(g.id);return}
+case 'editgroup':openGroupCheck(arg);return;
+case 'checksong':modal.ids=modal.ids.includes(id)?modal.ids.filter(x=>x!==id):[...modal.ids,id];b.querySelector('.check').classList.toggle('on',modal.ids.includes(id));b.querySelector('.check').textContent=modal.ids.includes(id)?'✓':'';root.querySelector('#checkcount').textContent=modal.ids.length+' selected';return;
+case 'selectall':modal.ids=db.songs.map(s=>s.id);updateCheck();return;
+case 'clearall':modal.ids=[];updateCheck();return;
+case 'groupdone':db.songs.forEach(s=>{s.groups=s.groups.filter(x=>x!==modal.id);if(modal.ids.includes(s.id))s.groups.push(modal.id)});persist();modal=null;refresh();return;
+case 'deletegroup':{let g=arg;confirm('Delete this group? Its songs will remain in your library.',()=>{db.groups=db.groups.filter(x=>x.id!==g);db.songs.forEach(s=>s.groups=s.groups.filter(x=>x!==g));persist();exitTo('library')},'Delete');return}
+case 'newnote':nd={id:null,song:null,title:'',body:'',added:null};go('notegroup');return;
+case 'notegroup':go('notesong',id);return;
+case 'notegeneral':nd.song=null;go('noteform');return;
+case 'noteselect':nd.song=id;go('noteform');return;
+case 'directnote':nd={id:null,song:arg,title:'',body:'',added:null};go('noteform');return;
+case 'editnote':nd=clone(note(arg));go('noteform');return;
+case 'savenote':{if(!nd.body.trim()){err('Enter a note.');return}let n={...nd,id:nd.id||uid(),added:nd.added||now(),title:nd.title.trim()||nd.body.trim().split('\n')[0].slice(0,45)};db.notes=nd.id?db.notes.map(x=>x.id===n.id?n:x):[...db.notes,n];persist();nd=null;exitTo('note',n.id,[['home',''],['notes','']]);return}
+case 'deletesong':{let s=arg;confirm('Delete this song from your personal library, groups, setlists and associated notes? Its catalog entry will remain.',()=>{db.songs=db.songs.filter(x=>x.id!==s);db.notes=db.notes.filter(n=>n.song!==s);db.shows.forEach(x=>x.sets=x.sets.map(a=>a.filter(y=>y!==s)));persist();exitTo('all')},'Delete');return}
+case 'deletenote':{let n=arg;confirm('Permanently delete this note?',()=>{db.notes=db.notes.filter(x=>x.id!==n);persist();exitTo('notes')},'Delete');return}
+case 'removeband':case 'removevenue':{let k=a==='removeband'?'bands':'venues';confirm('Forget this saved name? Existing shows will not change.',()=>{db[k]=db[k].filter(x=>x!==id);persist();refresh()},'Remove');return}
+case 'newshow':newShow();return;
+case 'choose':{let bn=(sd.band==='__new'?sd.newBand:sd.band).trim(),vn=(sd.venue==='__new'?sd.newVenue:sd.venue).trim();if(!bn||!vn||!sd.date||!(sd.duration>0)){err('Enter a date, band, venue and valid duration.');return}if(sd.sets.slice(sd.count).some(s=>s.length)){err('Remove songs from extra sets before reducing the number of sets.');return}sd.band=db.bands.find(x=>x.toLowerCase()===bn.toLowerCase())||bn;sd.venue=db.venues.find(x=>x.toLowerCase()===vn.toLowerCase())||vn;sd.sets=Array.from({length:sd.count},(_,i)=>sd.sets[i]||[]);active=0;go('setpick');return}
+case 'settab':active=i;refresh();return;
+case 'addset':sd.sets[active].push(id);refresh();return;
+case 'removeset':case 'moveup':case 'movedown':{let s=page==='show'?show(arg):sd,arr=s.sets[j];if(a==='removeset')arr.splice(i,1);else{let n=i+(a==='moveup'?-1:1);if(n>=0&&n<arr.length)[arr[i],arr[n]]=[arr[n],arr[i]]}if(page==='show')persist();refresh();return}
+case 'saveshow':saveShow();return;
+case 'editshow':sd=clone(show(arg));go('showform');return;
+case 'more':sd=clone(show(arg));active=i;go('setpick');return;
+case 'deleteshow':{let s=arg;confirm('Delete this show and its setlist?',()=>{db.shows=db.shows.filter(x=>x.id!==s);persist();exitTo('shows')},'Delete');return}
+case 'spin':spinPool=list(page,arg).map(s=>s.id);spinLabel=page==='group'?group(arg).name:page==='key'?arg:({all:'All songs',vocal:'Vocal tunes',instrumental:'Instrumentals'})[page];go('random');spin();return;
+case 'again':spin();return;
+case 'winner':if(winner)go('song',winner);return;
+case 'close':modal=null;drawModal();return;
+case 'confirmyes':{let fn=modal.fn;modal=null;fn();return}
+}});
+root.addEventListener('pointerdown',ev=>{let g=ev.target.closest('.grip');if(!g)return;ev.preventDefault();let row=g.closest('[data-pos]');drag={set:Number(row.dataset.set),pos:Number(row.dataset.pos),row};row.classList.add('dragging');g.setPointerCapture(ev.pointerId)});
+root.addEventListener('pointermove',ev=>{if(!drag)return;let t=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('[data-pos]');root.querySelectorAll('[data-pos]').forEach(x=>x.style.boxShadow='');if(t&&t!==drag.row)t.style.boxShadow='inset 0 2px #78baff';if(ev.clientY>innerHeight-70)window.scrollBy(0,14);if(ev.clientY<70)window.scrollBy(0,-14)});
+root.addEventListener('pointerup',ev=>{if(!drag)return;let t=document.elementFromPoint(ev.clientX,ev.clientY),row=t?.closest('[data-pos]'),p=t?.closest('[data-drop]'),s=page==='show'?show(arg):sd;if(row||p){let j=row?Number(row.dataset.set):Number(p.dataset.drop),i=row?Number(row.dataset.pos):s.sets[j].length;let id=s.sets[drag.set].splice(drag.pos,1)[0];s.sets[j].splice(i,0,id);if(page==='show')persist()}drag=null;refresh()});
+root.addEventListener('pointercancel',()=>{drag=null;refresh()});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if(modal){modal=null;drawModal()}else if(menu){menu=false;render()}}});
+persist();render();
 
-    body::before {
-      content: "";
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: url("https://t3.ftcdn.net/jpg/03/40/16/64/240_F_340166493_N8skuPCFELpvbf0iHlwRTfeiq88khDUu.jpg") center center no-repeat;
-      background-size: cover;
-      z-index: -2;
-      filter: brightness(0.4);
-    }
-
-    button {
-      font-size: 1em;
-      padding: 5px 10px;
-      border: none;
-      background-color: #2aa198;
-      color: white;
-      border-radius: 8px;
-      cursor: pointer;
-      margin: 2px 6px;
-    }
-
-    button:hover {
-      background-color: #4f17a3;
-    }
-
-    .parameter {
-      font-size: 1.3em;
-      margin-top: 20px;
-      display: inline-flex;       /* changed */
-      flex-direction: column;     /* stack vertically */
-      align-items: center;        /* center horizontally */
-    }
-
-
-    #tuneDisplay, #randomKey, #tempo {
-      display: inline-block;
-      min-width: 200px;
-      transition: transform 0.3s ease-in-out;
-      cursor: pointer;
-    }
-
-    #originalKey {
-      font-size: 0.8em;
-      margin-top: 5px;
-      color: #ccc;
-    }
-
-    .spin {
-      animation: spin 0.4s ease-in-out;
-    }
-
-    @keyframes spin {
-      0%   { transform: rotateX(0); }
-      50%  { transform: rotateX(90deg); opacity: 0.5; }
-      100% { transform: rotateX(0); opacity: 1; }
-    }
-
-    #settings {
-      margin-top: 30px;
-      padding: 20px;
-      border: 1px solid #ccc;
-      border-radius: 10px;
-      background-color: rgba(255, 255, 255, 0.1);
-    }
-
-    .checkbox-group {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-bottom: 10px;
-    }
-
-    .checkbox-group label {
-      margin: 5px 10px;
-    }
-
-    .slider-group {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-    }
-
-    input[type=range] {
-      width: 150px;
-    }
-
-    #toggleSettingsBtn {
-      position: fixed;
-      bottom: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 0.9em;
-      opacity: 0.8;
-      padding: 4px 10px;
-    }
-
-    #keySection, #tempoSection {
-      transition: opacity 0.3s ease;
-    }
-  </style>
-</head>
-<body>
-  <h1 onclick="startTuneAnimation()" style="cursor:pointer;">Random Fiddle Tune Picker</h1>
-
-  <div class="parameter" style="text-align: left; display: inline-block; min-width: 200px;">
-    Tune: 
-    <span style="display: inline-block; vertical-align: top; min-width: 120px;">
-      <span id="tuneDisplay" onclick="rerollTune()" style="cursor: pointer; display: block; text-align: center;">–</span>
-      <div id="originalKey" style="font-size: 0.8em; color: #ccc; margin-top: 5px; text-align: center;"></div>
-    </span>
-  </div>
-
-
-  <div class="parameter" id="keySection">
-    Key: <span id="randomKey" onclick="rerollKey()">–</span>
-  </div>
-
-  <div class="parameter" id="tempoSection">
-    Tempo: <span id="tempo" onclick="rerollTempo()">– bpm</span>
-  </div>
-
-  <div id="settings">
-    <h2>Settings</h2>
-
-    <div class="checkbox-group">
-      <label><input type="checkbox" id="showKeyCheckbox" checked> Show Key</label>
-      <label><input type="checkbox" id="showTempoCheckbox" checked> Show Tempo</label>
-    </div>
-
-    <div class="checkbox-group" id="keyCheckboxes"></div>
-
-    <div class="slider-group">
-      <label>Tempo Range: <span id="tempoMinLabel"></span> – <span id="tempoMaxLabel"></span> bpm</label>
-      <input type="range" id="tempoMin" min="60" max="200" step="5">
-      <input type="range" id="tempoMax" min="60" max="200" step="5">
-    </div>
-
-    <div style="margin-top: 10px;">
-      <button onclick="resetSettings()">Reset</button>
-    </div>
-  </div>
-
-  <button id="toggleSettingsBtn" onclick="toggleSettings()">Settings</button>
-
-  <script>
-    const tunes = [
-      "Alabama Jubilee", "All of Me", "Angelina Baker", "Arapaho", "Arkansas Traveler",
-      "Ashland Breakdown", "Ashokan Farewell", "Back Up and Push", "Beaumont Rag", "Big Country",
-      "Big Mon", "Big Sandy River", "Big Sciota", "Bill Cheatham", "Billy in the Lowground",
-      "Black Mountain Rag", "Blackberry Blossom", "Blue Bossa", "Bluegrass Breakdown", "Bluegrass Stomp",
-      "Buffalo Gals", "Bully of the Town", "Camptown Races", "Cattle in the Cane", "Cherokee Shuffle",
-      "Cheyenne", "Chinquapin Hunting", "Cindy", "Clinch Mountain Backstep", "Cluck Old Hen",
-      "Cold Frosty Morning", "Cooley’s Reel", "Cowboys and Indians", "Crazy Creek", "Cripple Creek",
-      "Cuckoo's Nest", "Cumberland Gap", "Daley's Reel", "Daybreak in Dixie", "Dear Old Dixie",
-      "Devil's Dream", "Devlin", "Doug's Tune", "Dusty Miller", "Earl's Breakdown", "East Tennessee Blues",
-      "Eighth of January", "El Cumbanchero", "Elk River Blues", "EMD", "Farewell Blues",
-      "Fireball", "Fireball Mail", "Fish Caught a Bird", "Fisher's Hornpipe", "Flint Hill Special",
-      "Flop Eared Mule", "Foggy Mountain Breakdown", "Foggy Mountain Chimes", "Forked Deer", "Freight Train",
-      "Glory in the Meeting House", "Gold Rush", "Golden Slippers", "Goodbye Liza Jane",
-      "Grandfather's Clock", "Grey Eagle", "Grey Owl", "Hangman's Reel", "Hartford’s Real",
-      "Hunting the Buffalo", "I Am a Pilgrim", "Ice Bridges", "Itzbin Reel", "Jerusalem Ridge",
-      "John Brown's Dream", "John Hardy", "John Henry", "Josie Girl", "Julianne Johnson", "June Apple",
-      "Kentucky Mandolin", "Kentucky Waltz", "Kitchen Girl", "Lady Be Good", "Leather Britches",
-      "Limehouse Blues", "Little Rock Getaway", "Live, Love, Fingerboard", "Lonesome Fiddle Blues",
-      "Lonesome Road Blues", "Lost Indian", "Maury River Blues", "Methodist Preacher", 
-      "Monroe's Hornpipe", "Nail That Catfish to the Tree", "Nashville Blues", "New Camptown Races",
-      "New Five Cents", "Old Dangerfield", "Old Grimes", "Old Joe Clark", "Old Spinning Wheel",
-      "Over the Waterfall", "Paddy on the Turnpike", "Panhandle Rag", "Plastic Banana", "Port Tobacco",
-      "Ragtime Annie", "Rawhide", "Rebecca", "Red Haired Boy", "Red Prairie Dawn", "Red Wing",
-      "Remington Ride", "Reuben's Train", "Richmond", "Road to Columbus", "Roanoke", "Sail Away Ladies",
-      "Saint Anne's Reel", "Sally Ann", "Salt Creek", "Salt Spring", "Shady Grove", "Shenandoah Valley Breakdown",
-      "Shove That Pig’s Foot Further in the Fire", "Shuckin' the Corn", "Sledd Ridin'", "Soldier's Joy",
-      "Spider Bit the Fiddler", "Squirrel Hunters", "Steam Powered Aereo Plane", "Stoney Creek", "Stony Point",
-      "Studebaker", "Summertime", "Sweet Georgia Brown", "Swing 42", "Telluride", "Temperance Reel",
-      "Texas Gales", "Theme Time", "Tipper", "Train 45", "Turkey in the Straw", "Under the Double Eagle",
-      "Washington County", "Watson's Blues", "Waynesboro", "Wheel Hoss", "Whiskey Before Breakfast",
-      "Whiteface", "Whitewater", "Wildwood Flower"
-    ];
-
-    const originalKeys = [
-      "A", "C", "D", "Am", "D",
-      "C", "D", "C", "C", "E",
-      "A", "A", "G", "A", "C",
-      "A/D", "G", "Cm", "G", "G",
-      "C", "A", "C", "A", "A",
-      "Bb", "D", "G", "A", "A", /*-----30*/
-      "Am", "Em", "Cm", "A", "A",
-      "D", "D", "Bb", "A", "G",
-      "A", "E", "A", "A", "G", "C",
-      "D", "Dm", "G", "Em", "C",
-      "G", "G", "A", "D", "G",/*56*/
-      "G", "G","G", "D", "C", "E",
-      "A", "G", "A",
-      "G", "A", "D", "A", "G", /*70*/
-      "A", "G", "Dm", "A", "Am",/*75*/
-      "A", "G", "D", "G", "D", "A",/*81*/
-      "Gm", "C", "A", "G", "G",/*86*/
-      "G", "C", "G", "Dm", "G",/*91*/
-      "D", "Am", "G",
-      "A", "G", "Dm", "Bb", "D",/*100*/
-      "A", "D", "A", "D", "D",/*105*/
-      "G", "D", "D", "A", "D",/*110*/
-      "C", "B", "A", "A", "G",/*115*/
-      "G", "D", "A", "A", "G", /*120*/
-      "G","D", "A", "A","A", "Dm", "A",/*127*/
-      "G", "A","A","D","Dm","A",/*133*/
-      "G","A","G", "B", "Em",/*138*/
-      "F", "C", "G", "G", "C",/*143*/
-      "A", "G", "B", "G","C", "A", "E" ,"G",/*151*/
-      "G","D", "Em", "A", "C"
-    ];
-
-    const allKeys = ["A", "B♭", "B", "C", "D", "E♭", "E", "F", "G"];
-    let enabledKeys = [...allKeys];
-    let tempoMin = 80;
-    let tempoMax = 130;
-
-    function applySpin(id) {
-      const el = document.getElementById(id);
-      el.classList.remove('spin');
-      void el.offsetWidth;
-      el.classList.add('spin');
-    }
-
-    function startTuneAnimation() {
-      let counter = 0;
-      const interval = 50;
-      const totalDuration = 2000;
-      const steps = totalDuration / interval;
-      const tuneDisplay = document.getElementById("tuneDisplay");
-
-      const anim = setInterval(() => {
-        tuneDisplay.innerText = tunes[Math.floor(Math.random() * tunes.length)];
-        counter++;
-        if (counter >= steps) {
-          clearInterval(anim);
-          pickAll();
-        }
-      }, interval);
-    }
-
-    function pickAll() {
-      rerollTune();
-      rerollKey();
-      rerollTempo();
-    }
-
-    function rerollTune() {
-      const index = Math.floor(Math.random() * tunes.length);
-      const tune = tunes[index];
-      const originalKey = originalKeys[index] || "–";
-      document.getElementById("tuneDisplay").innerText = tune;
-      document.getElementById("originalKey").innerText = `(Original: ${originalKey})`;
-      applySpin("tuneDisplay");
-    }
-
-    function rerollKey() {
-      if (enabledKeys.length === 0) return;
-      const key = enabledKeys[Math.floor(Math.random() * enabledKeys.length)];
-      document.getElementById("randomKey").innerText = key;
-      applySpin("randomKey");
-    }
-
-    function rerollTempo() {
-      const stepCount = Math.floor((tempoMax - tempoMin) / 5) + 1;
-      const tempo = tempoMin + Math.floor(Math.random() * stepCount) * 5;
-      document.getElementById("tempo").innerText = `${tempo} bpm`;
-      applySpin("tempo");
-    }
-
-    function renderSettings() {
-      const container = document.getElementById("keyCheckboxes");
-      container.innerHTML = "";
-      allKeys.forEach(key => {
-        const label = document.createElement("label");
-        const checkbox = document.createElement("input");
-        checkbox.type = "checkbox";
-        checkbox.value = key;
-        checkbox.checked = enabledKeys.includes(key);
-        checkbox.onchange = () => {
-          if (checkbox.checked) {
-            if (!enabledKeys.includes(key)) enabledKeys.push(key);
-          } else {
-            enabledKeys = enabledKeys.filter(k => k !== key);
-          }
-        };
-        label.appendChild(checkbox);
-        label.appendChild(document.createTextNode(` ${key}`));
-        container.appendChild(label);
-      });
-
-      const minSlider = document.getElementById("tempoMin");
-      const maxSlider = document.getElementById("tempoMax");
-      const minLabel = document.getElementById("tempoMinLabel");
-      const maxLabel = document.getElementById("tempoMaxLabel");
-
-      minSlider.value = tempoMin;
-      maxSlider.value = tempoMax;
-      minLabel.textContent = tempoMin;
-      maxLabel.textContent = tempoMax;
-
-      minSlider.oninput = () => {
-        tempoMin = parseInt(minSlider.value);
-        if (tempoMin > tempoMax) tempoMin = tempoMax;
-        minLabel.textContent = tempoMin;
-      };
-
-      maxSlider.oninput = () => {
-        tempoMax = parseInt(maxSlider.value);
-        if (tempoMax < tempoMin) tempoMax = tempoMin;
-        maxLabel.textContent = tempoMax;
-      };
-    }
-
-    function resetSettings() {
-      enabledKeys = [...allKeys];
-      tempoMin = 80;
-      tempoMax = 130;
-      document.getElementById("showKeyCheckbox").checked = true;
-      document.getElementById("showTempoCheckbox").checked = true;
-      updateVisibility();
-      renderSettings();
-    }
-
-    function toggleSettings() {
-      const settings = document.getElementById("settings");
-      settings.style.display = settings.style.display === "none" ? "block" : "none";
-    }
-
-    function updateVisibility() {
-      document.getElementById("keySection").style.display =
-        document.getElementById("showKeyCheckbox").checked ? "block" : "none";
-      document.getElementById("tempoSection").style.display =
-        document.getElementById("showTempoCheckbox").checked ? "block" : "none";
-    }
-
-    // Initialize
-    window.onload = () => {
-      renderSettings();
-      resetSettings();
-      updateVisibility();
-      pickAll();
-
-      document.getElementById("showKeyCheckbox").onchange = () => {
-        updateVisibility();
-      };
-
-      document.getElementById("showTempoCheckbox").onchange = () => {
-        updateVisibility();
-      };
-
-      // Hide settings initially
-      toggleSettings();
-    };
-  </script>
-</body>
-</html>
-
+</script></body></html>
